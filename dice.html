@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>🎲 Dice Duel — TechVision</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+  body{font-family:"Poppins",sans-serif;margin:0;min-height:100vh;background:linear-gradient(135deg,#011627,#05445E);color:#fff;display:flex;flex-direction:column;align-items:center}
+  header{width:100%;max-width:900px;padding:16px;display:flex;justify-content:space-between;align-items:center}
+  .brand{background:#fff;color:#011627;padding:8px 10px;border-radius:8px;font-weight:700}
+  main{width:100%;max-width:900px;background:rgba(255,255,255,0.04);padding:24px;border-radius:12px}
+  h1{margin:0 0 8px 0}
+  .dice-row{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:20px}
+  .dice{width:120px;height:120px;border-radius:12px;background:#fff;color:#011627;font-size:3rem;display:flex;align-items:center;justify-content:center}
+  .controls{display:flex;gap:12px;justify-content:center;margin-top:18px}
+  .btn{background:#FF7A59;color:#011627;padding:10px 14px;border-radius:8px;border:none;font-weight:700;cursor:pointer}
+  .small{color:#a8c0d8}
+  .leader{margin-top:16px;color:#cfe3ff}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">TechVision • Dice Duel</div>
+  <div><button class="btn" id="back">Arcade</button></div>
+</header>
+
+<main>
+  <h1>🎲 Dice Duel</h1>
+  <p class="small">Roll. Beat the computer. Save your victories.</p>
+
+  <div class="dice-row">
+    <div class="dice" id="player">—</div>
+    <div class="dice" id="computer">—</div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="roll">Roll Dice</button>
+    <button class="btn" id="resetWins">Reset Wins</button>
+  </div>
+
+  <div class="leader small" id="diceLeaderboard">Top winners: none yet.</div>
+  <div class="small" id="message">Good luck.</div>
+</main>
+
+<audio id="bg" src="sounds/bg-music.mp3" loop></audio>
+<audio id="win" src="sounds/win.mp3"></audio>
+<audio id="lose" src="sounds/lose.mp3"></audio>
+<audio id="draw" src="sounds/draw.mp3"></audio>
+
+<script>
+const playerEl = document.getElementById('player');
+const compEl = document.getElementById('computer');
+const rollBtn = document.getElementById('roll');
+const resetBtn = document.getElementById('resetWins');
+const messageEl = document.getElementById('message');
+const backBtn = document.getElementById('back');
+const leaderEl = document.getElementById('diceLeaderboard');
+
+const bg = document.getElementById('bg');
+const winS = document.getElementById('win');
+const loseS = document.getElementById('lose');
+const drawS = document.getElementById('draw');
+
+let musicOn = localStorage.getItem('tv_music') === '1';
+let sfxOn = localStorage.getItem('tv_sfx') !== '0';
+if(musicOn){ try{ bg.play() }catch(e){} }
+
+backBtn.addEventListener('click', ()=> location.href='arcade.html');
+
+// Helper to read/write leaderboard of wins
+function readDiceBoard(){ return JSON.parse(localStorage.getItem('lv_dice_leaderboard')||'[]'); }
+function saveDiceBoard(arr){ localStorage.setItem('lv_dice_leaderboard', JSON.stringify(arr)); }
+function renderDiceBoard(){
+  const arr = readDiceBoard();
+  leaderEl.textContent = arr.length? arr.slice(0,5).map((r,i)=>`${i+1}. ${r.name||'Anon'} — ${r.wins} wins`).join(' | ') : 'Top winners: none yet.';
+}
+renderDiceBoard();
+
+rollBtn.addEventListener('click', () => {
+  const p = Math.floor(Math.random()*6)+1;
+  const c = Math.floor(Math.random()*6)+1;
+  playerEl.textContent = p; compEl.textContent = c;
+
+  if(p>c){
+    messageEl.textContent = '🎉 You win this round!';
+    if(sfxOn) try{ winS.play() }catch(e){}
+    // record a win
+    const name = prompt('You won! Enter name to record this win (Cancel to skip):');
+    if(name){
+      const board = readDiceBoard();
+      // find or add
+      let rec = board.find(r=>r.name === name);
+      if(rec) rec.wins++;
+      else board.push({name, wins:1});
+      board.sort((a,b)=>b.wins - a.wins);
+      saveDiceBoard(board);
+      renderDiceBoard();
+    }
+  } else if(p<c){
+    messageEl.textContent = '😢 Computer wins this round.';
+    if(sfxOn) try{ loseS.play() }catch(e){}
+  } else {
+    messageEl.textContent = '🤝 Draw — well matched.';
+    if(sfxOn) try{ drawS.play() }catch(e){}
+  }
+});
+
+resetBtn.addEventListener('click', ()=> {
+  if(confirm('Reset dice winners leaderboard?')){
+    localStorage.removeItem('lv_dice_leaderboard');
+    renderDiceBoard();
+  }
+});
+</script>
+</body>
+</html>
