@@ -1,168 +1,319 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>🎯 Lucky Number Challenge — TechVision</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
-  :root{--bg:#08102d;--card:#e6e9ef;--accent:#FF7A59;--success:#60b347;--fail:#b34747}
-  *{box-sizing:border-box}
-  body{font-family:"Poppins",sans-serif;margin:0;min-height:100vh;background:linear-gradient(135deg,#011627,#052c47);color:#fff;display:flex;flex-direction:column;align-items:center}
-  header{width:100%;max-width:900px;padding:18px;display:flex;justify-content:space-between;align-items:center}
-  .logo{display:flex;gap:12px;align-items:center}
-  .brand {background:#fff;color:#08102d;padding:8px 12px;border-radius:8px;font-weight:700}
-  main{width:100%;max-width:900px;background:rgba(255,255,255,0.04);padding:24px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.45)}
-  h1{margin:0 0 12px 0}
-  .top-row{display:flex;justify-content:space-between;align-items:center}
-  .hide_num{background:var(--accent);color:#08102d;padding:18px;border-radius:8px;font-weight:800;width:80px;text-align:center;font-size:1.8rem;margin:14px auto}
-  .message{margin:12px 0;color:#cfe3ff}
-  .controls{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:8px}
-  input[type=number]{padding:8px;border-radius:8px;border:none;width:130px;outline:none}
-  .btn{background:var(--accent);color:#08102d;border:none;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer}
-  .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.12);color:#fff}
-  .small{font-size:0.9rem;color:#a8c0d8;margin-top:8px}
-  .flex{display:flex;gap:12px;align-items:center}
-  .leader{margin-top:16px;color:#cfe3ff}
-  footer{width:100%;max-width:900px;padding:18px;color:#a8c0d8;font-size:0.9rem}
-  .controls .toggle{background:#222;border-radius:6px;padding:8px 10px;color:#ddd;cursor:pointer}
-</style>
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>🎯 Lucky Number Challenge — TechVision</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
+      :root {
+        --bg: #08102d;
+        --card: #e6e9ef;
+        --accent: #ff7a59;
+        --success: #60b347;
+        --fail: #b34747;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #011627, #052c47);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      header {
+        width: 100%;
+        max-width: 900px;
+        padding: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .brand {
+        background: #fff;
+        color: #08102d;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-weight: 700;
+      }
+      main {
+        width: 100%;
+        max-width: 900px;
+        background: rgba(255, 255, 255, 0.04);
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      }
+      h1 {
+        margin: 0 0 12px 0;
+      }
+      .top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .hide_num {
+        background: var(--accent);
+        color: #08102d;
+        padding: 18px;
+        border-radius: 8px;
+        font-weight: 800;
+        width: 80px;
+        text-align: center;
+        font-size: 1.8rem;
+        margin: 14px auto;
+      }
+      .message {
+        margin: 12px 0;
+        color: #cfe3ff;
+      }
+      .controls {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+        margin-top: 8px;
+      }
+      input[type="number"] {
+        padding: 8px;
+        border-radius: 8px;
+        border: none;
+        width: 130px;
+        outline: none;
+      }
+      .btn {
+        background: var(--accent);
+        color: #08102d;
+        border: none;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn.secondary {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+      .small {
+        font-size: 0.9rem;
+        color: #a8c0d8;
+        margin-top: 8px;
+      }
+      .flex {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .leader {
+        margin-top: 16px;
+        color: #cfe3ff;
+      }
+      footer {
+        width: 100%;
+        max-width: 900px;
+        padding: 18px;
+        color: #a8c0d8;
+        font-size: 0.9rem;
+      }
+      .controls .toggle {
+        background: #222;
+        border-radius: 6px;
+        padding: 8px 10px;
+        color: #ddd;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <div class="brand">TechVision</div>
+        <div class="small">Lucky Number</div>
+      </div>
+      <div class="flex">
+        <button class="btn secondary" id="backHub">Arcade</button>
+        <button class="toggle" id="soundToggle">SFX: ON</button>
+      </div>
+    </header>
 
-<header>
-  <div class="logo">
-    <div class="brand">TechVision</div>
-    <div class="small">Lucky Number</div>
-  </div>
-  <div class="flex">
-    <button class="btn secondary" id="backHub">Arcade</button>
-    <button class="toggle" id="soundToggle">SFX: ON</button>
-  </div>
-</header>
+    <main>
+      <h1>🎯 Lucky Number Challenge</h1>
+      <div class="top-row">
+        <div>
+          <p class="small">Guess a number 1–100</p>
+          <div class="hide_num" id="displayNumber">?</div>
+        </div>
+        <div style="text-align: right">
+          <p class="small">Score: <span id="score">100</span></p>
+          <p class="small">Highscore: <span id="high">0</span></p>
+          <p class="small">Dev: secret logged to console</p>
+        </div>
+      </div>
 
-<main>
-  <h1>🎯 Lucky Number Challenge</h1>
-  <div class="top-row">
-    <div>
-      <p class="small">Guess a number 1–100</p>
-      <div class="hide_num" id="displayNumber">?</div>
-    </div>
-    <div style="text-align:right">
-      <p class="small">Score: <span id="score">100</span></p>
-      <p class="small">Highscore: <span id="high">0</span></p>
-      <p class="small">Dev: secret logged to console</p>
-    </div>
-  </div>
+      <div class="message" id="message">Start guessing...</div>
 
-  <div class="message" id="message">Start guessing...</div>
+      <div class="controls">
+        <input
+          id="guessInput"
+          type="number"
+          min="1"
+          max="100"
+          placeholder="Your guess"
+        />
+        <button class="btn" id="check">Check</button>
+        <button class="btn secondary" id="again">Play Again</button>
+      </div>
 
-  <div class="controls">
-    <input id="guessInput" type="number" min="1" max="100" placeholder="Your guess" />
-    <button class="btn" id="check">Check</button>
-    <button class="btn secondary" id="again">Play Again</button>
-  </div>
+      <div class="leader" id="leaderboard">Top players: (local)</div>
+      <div class="small">After win submit a name to join leaderboard.</div>
+    </main>
 
-  <div class="leader" id="leaderboard">Top players: (local)</div>
-  <div class="small">After win submit a name to join leaderboard.</div>
-</main>
+    <footer>
+      <div>
+        <strong>Contact</strong> • info@techvisions.games • +254 712 345 678
+      </div>
+    </footer>
 
-<footer>
-  <div><strong>Contact</strong> • info@techvisions.games • +254 712 345 678</div>
-</footer>
+    <!-- Shared audio controlled by page-level flags (the arcade may provide global control). -->
+    <audio id="bg" src="sounds/bg-music.mp3" loop></audio>
+    <audio id="win" src="sounds/win.mp3"></audio>
+    <audio id="lose" src="sounds/lose.mp3"></audio>
 
-<!-- Shared audio controlled by page-level flags (the arcade may provide global control). -->
-<audio id="bg" src="sounds/bg-music.mp3" loop></audio>
-<audio id="win" src="sounds/win.mp3"></audio>
-<audio id="lose" src="sounds/lose.mp3"></audio>
+    <script>
+      /* Lucky Number — enhanced */
+      const displayNumber = document.getElementById("displayNumber");
+      const messageEl = document.getElementById("message");
+      const scoreEl = document.getElementById("score");
+      const highEl = document.getElementById("high");
+      const guessInput = document.getElementById("guessInput");
+      const checkBtn = document.getElementById("check");
+      const againBtn = document.getElementById("again");
+      const backHub = document.getElementById("backHub");
+      const leaderboardEl = document.getElementById("leaderboard");
 
-<script>
-/* Lucky Number — enhanced */
-const displayNumber = document.getElementById('displayNumber');
-const messageEl = document.getElementById('message');
-const scoreEl = document.getElementById('score');
-const highEl = document.getElementById('high');
-const guessInput = document.getElementById('guessInput');
-const checkBtn = document.getElementById('check');
-const againBtn = document.getElementById('again');
-const backHub = document.getElementById('backHub');
-const leaderboardEl = document.getElementById('leaderboard');
+      const bg = document.getElementById("bg");
+      const winS = document.getElementById("win");
+      const loseS = document.getElementById("lose");
 
-const bg = document.getElementById('bg');
-const winS = document.getElementById('win');
-const loseS = document.getElementById('lose');
+      let musicOn = localStorage.getItem("tv_music") === "1";
+      let sfxOn = localStorage.getItem("tv_sfx") !== "0";
+      document.getElementById("soundToggle").textContent = sfxOn
+        ? "SFX: ON"
+        : "SFX: OFF";
+      if (musicOn) {
+        try {
+          bg.play();
+        } catch (e) {}
+      }
 
-let musicOn = localStorage.getItem('tv_music') === '1';
-let sfxOn = localStorage.getItem('tv_sfx') !== '0';
-document.getElementById('soundToggle').textContent = sfxOn ? 'SFX: ON' : 'SFX: OFF';
-if(musicOn){ try{ bg.play() }catch(e){} }
+      backHub.addEventListener("click", () => (location.href = "arcade.html"));
 
-backHub.addEventListener('click', ()=> location.href='arcade.html');
-
-let score = 100;
-let highScore = Number(localStorage.getItem('lv_lucky_high')) || 0;
-highEl.textContent = highScore;
-scoreEl.textContent = score;
-
-let secret = Math.trunc(Math.random()*100)+1;
-console.log('🎯 Secret number (test):', secret); // dev log
-
-function display(msg){ messageEl.textContent = msg; }
-
-function updateLeaderboard(){
-  const board = JSON.parse(localStorage.getItem('lv_lucky_leaderboard')||'[]');
-  leaderboardEl.textContent = board.length? board.slice(0,5).map((r,i)=>`${i+1}. ${r.name || 'Anon'} — ${r.score}`).join(' | ') : 'No leaderboard entries yet.';
-}
-updateLeaderboard();
-
-checkBtn.addEventListener('click', () => {
-  const guess = Number(guessInput.value);
-  if(!guess || guess<1 || guess>100){ display('Enter a number between 1 and 100'); return; }
-
-  if(guess === secret){
-    display('🎉 Correct! You win!');
-    displayNumber.textContent = secret;
-    document.body.style.background = '#093'; // won vibe
-    if(sfxOn) try{ winS.play(); }catch(e){}
-    // submit to leaderboard
-    const name = prompt('You win! Enter name to save score (or Cancel):');
-    if(name){
-      const board = JSON.parse(localStorage.getItem('lv_lucky_leaderboard')||'[]');
-      board.push({name, score});
-      board.sort((a,b)=>b.score-a.score);
-      localStorage.setItem('lv_lucky_leaderboard', JSON.stringify(board));
-      updateLeaderboard();
-    }
-    if(score > highScore){ highScore = score; localStorage.setItem('lv_lucky_high', highScore); highEl.textContent = highScore; }
-  } else {
-    if(score > 1){
-      score--;
+      let score = 100;
+      let highScore = Number(localStorage.getItem("lv_lucky_high")) || 0;
+      highEl.textContent = highScore;
       scoreEl.textContent = score;
-      display(guess > secret ? '📈 Too high!' : '📉 Too low!');
-      if(sfxOn) try{ loseS.play(); }catch(e){}
-    } else {
-      display('💥 You lost! Game over.');
-      score = 0; scoreEl.textContent = 0;
-      if(sfxOn) try{ loseS.play(); }catch(e){}
-    }
-  }
-});
 
-againBtn.addEventListener('click', () => {
-  score = 100; scoreEl.textContent = score;
-  secret = Math.trunc(Math.random()*100)+1;
-  console.log('🔁 New secret:', secret);
-  displayNumber.textContent = '?';
-  guessInput.value = '';
-  display('Start guessing...');
-  document.body.style.background = '';
-});
+      let secret = Math.trunc(Math.random() * 100) + 1;
+      console.log("🎯 Secret number (test):", secret); // dev log
 
-document.getElementById('soundToggle').addEventListener('click', ()=>{
-  sfxOn = !sfxOn;
-  localStorage.setItem('tv_sfx', sfxOn ? '1' : '0');
-  document.getElementById('soundToggle').textContent = sfxOn ? 'SFX: ON' : 'SFX: OFF';
-});
-</script>
-</body>
+      function display(msg) {
+        messageEl.textContent = msg;
+      }
+
+      function updateLeaderboard() {
+        const board = JSON.parse(
+          localStorage.getItem("lv_lucky_leaderboard") || "[]",
+        );
+        leaderboardEl.textContent = board.length
+          ? board
+              .slice(0, 5)
+              .map((r, i) => `${i + 1}. ${r.name || "Anon"} — ${r.score}`)
+              .join(" | ")
+          : "No leaderboard entries yet.";
+      }
+      updateLeaderboard();
+
+      checkBtn.addEventListener("click", () => {
+        const guess = Number(guessInput.value);
+        if (!guess || guess < 1 || guess > 100) {
+          display("Enter a number between 1 and 100");
+          return;
+        }
+
+        if (guess === secret) {
+          display("🎉 Correct! You win!");
+          displayNumber.textContent = secret;
+          document.body.style.background = "#093"; // won vibe
+          if (sfxOn)
+            try {
+              winS.play();
+            } catch (e) {}
+          // submit to leaderboard
+          const name = prompt("You win! Enter name to save score (or Cancel):");
+          if (name) {
+            const board = JSON.parse(
+              localStorage.getItem("lv_lucky_leaderboard") || "[]",
+            );
+            board.push({ name, score });
+            board.sort((a, b) => b.score - a.score);
+            localStorage.setItem("lv_lucky_leaderboard", JSON.stringify(board));
+            updateLeaderboard();
+          }
+          if (score > highScore) {
+            highScore = score;
+            localStorage.setItem("lv_lucky_high", highScore);
+            highEl.textContent = highScore;
+          }
+        } else {
+          if (score > 1) {
+            score--;
+            scoreEl.textContent = score;
+            display(guess > secret ? "📈 Too high!" : "📉 Too low!");
+            if (sfxOn)
+              try {
+                loseS.play();
+              } catch (e) {}
+          } else {
+            display("💥 You lost! Game over.");
+            score = 0;
+            scoreEl.textContent = 0;
+            if (sfxOn)
+              try {
+                loseS.play();
+              } catch (e) {}
+          }
+        }
+      });
+
+      againBtn.addEventListener("click", () => {
+        score = 100;
+        scoreEl.textContent = score;
+        secret = Math.trunc(Math.random() * 100) + 1;
+        console.log("🔁 New secret:", secret);
+        displayNumber.textContent = "?";
+        guessInput.value = "";
+        display("Start guessing...");
+        document.body.style.background = "";
+      });
+
+      document.getElementById("soundToggle").addEventListener("click", () => {
+        sfxOn = !sfxOn;
+        localStorage.setItem("tv_sfx", sfxOn ? "1" : "0");
+        document.getElementById("soundToggle").textContent = sfxOn
+          ? "SFX: ON"
+          : "SFX: OFF";
+      });
+    </script>
+  </body>
 </html>
